@@ -161,7 +161,11 @@ main:focus { outline: none; }
 .form__rows .is-pulled {
   background: var(--teal-deep);
   color: var(--ivory);
-  transform: translateX(1.6rem);
+  /* The band slides out by --pull; the matching right padding keeps its figures in their column,
+     clear of the tractor-feed holes. */
+  --pull: 1.6rem;
+  transform: translateX(var(--pull));
+  padding-right: calc(0.3rem + var(--pull));
   box-shadow: 0 10px 18px -10px rgba(23, 64, 62, 0.7);
 }
 .form__rows .is-pulled b, .form__rows .is-pulled i { color: var(--ivory); }
@@ -351,7 +355,7 @@ section.exhibit, section.register, section.rules, section.workflow, section.limi
   .form__sheet::before, .form__sheet::after { width: 1.5rem; background-size: 1.5rem 1.2rem; }
   .form__head span { white-space: nowrap; }
   .form__rows li { gap: 0.45em; padding: 0 0.3rem; }
-  .form__rows .is-pulled { transform: translateX(0.7rem); }
+  .form__rows .is-pulled { --pull: 0.7rem; }
   .register thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
   .register table, .register tbody, .register tr, .register th, .register td { display: block; }
   .register tbody tr { padding: 0.8rem 0.4rem; border-bottom: 1px solid var(--rule); }
@@ -440,7 +444,7 @@ section.exhibit, section.register, section.rules, section.workflow, section.limi
 @keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
 @keyframes sheet { from { opacity: 0; transform: translateY(-36px) rotate(-1.2deg); } to { opacity: 1; transform: rotate(-1.2deg); } }
 @keyframes feed { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
-@keyframes pull { from { transform: none; background: transparent; color: inherit; box-shadow: none; } }
+@keyframes pull { from { transform: none; padding-right: 0.3rem; background: transparent; color: inherit; box-shadow: none; } }
 @keyframes open { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 @keyframes draw { from { stroke-dashoffset: 75; } to { stroke-dashoffset: 0; } }
 @keyframes tab { from { opacity: 0; clip-path: inset(0 100% 0 0); } to { opacity: 1; clip-path: inset(0 0 0 0); } }
